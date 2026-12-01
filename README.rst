@@ -27,7 +27,7 @@ Render an HTML sample with the ``plutoprint`` command:
 .. code-block:: bash
 
    plutoprint invoices/invoice-1.html invoice-1.pdf
-   plutoprint tickets/ticket-1.html ticket-1.pdf --width=210mm --height=75mm --margin=0mm
+   plutoprint tickets/ticket-1.html ticket-1.pdf
 
 Run a Python sample from its folder:
 
