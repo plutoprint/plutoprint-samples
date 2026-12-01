@@ -1,21 +1,45 @@
-#!/bin/bash
+#!/bin/sh
+#
+# Generate the PDF and the PNG preview of every invoice in this folder.
+#
+# Requirements:
+#   plutoprint   pip install plutoprint
+#   pdftoppm     poppler-utils
+#   magick       ImageMagick 7, or convert from ImageMagick 6
 
-# Loop over all invoice PDFs
-for pdf in invoice-*.pdf; do
-    # Extract base name without extension
-    base=$(basename "$pdf" .pdf)
+set -eu
 
-    # Step 1: Convert PDF page to PNG scaled to 340x460
-    pdftoppm -png -scale-to-x 340 -scale-to-y 460 "$pdf" "$base"
+cd "$(dirname "$0")"
 
-    # Step 2: Apply 10px shadow using ImageMagick
-    convert "${base}-1.png" \
+for tool in plutoprint pdftoppm; do
+    if ! command -v "$tool" > /dev/null; then
+        echo "error: $tool is not installed" >&2
+        exit 1
+    fi
+done
+
+if command -v magick > /dev/null; then
+    magick=magick
+elif command -v convert > /dev/null; then
+    magick=convert
+else
+    echo "error: ImageMagick is not installed" >&2
+    exit 1
+fi
+
+for html in invoice-*.html; do
+    name=${html%.html}
+
+    # The page size and margins come from the @page rule in each invoice.
+    plutoprint "$html" "$name.pdf"
+
+    # Render the first page at 340x460 and add a soft shadow.
+    pdftoppm -png -singlefile -scale-to-x 340 -scale-to-y 460 "$name.pdf" "$name-page"
+    "$magick" "$name-page.png" \
         \( +clone -background black -shadow 80x4+0+0 \) \
         +swap -background transparent -layers merge +repage \
-        "${base}.png"
+        "$name.png"
+    rm -f "$name-page.png"
 
-    # Optional: remove intermediate file
-    rm -f "${base}-1.png"
-
-    echo "Processed $pdf → ${base}.png"
+    echo "$html -> $name.pdf, $name.png"
 done
