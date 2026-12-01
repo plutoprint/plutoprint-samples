@@ -41,4 +41,4 @@ The ``charts`` sample also needs Matplotlib (``pip install matplotlib``).
 License
 -------
 
-See `NOTICE <NOTICE>`_ for where the templates, fonts and images come from.
+See `NOTICE <NOTICE>`_ for where the fonts come from.

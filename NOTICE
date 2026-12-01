@@ -1,7 +1,7 @@
-The fonts, templates, and images used in this project were originally sourced from:
-- https://htmlpdfapi.com
-- https://fonts.google.com
+The fonts used in this project come from Google Fonts (https://fonts.google.com)
+and are licensed under the SIL Open Font License 1.1. Each font's license sits next
+to it in the sample's fonts folder.
 
-Please refer to their respective terms and conditions before reuse.
+The templates, images and generated outputs are made for this project.
 
-This project is for demonstration purposes only and makes no claim of ownership over third-party assets.
+This project is for demonstration purposes only.
