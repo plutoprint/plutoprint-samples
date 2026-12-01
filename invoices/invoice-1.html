@@ -2,37 +2,53 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Invoice 3-2-1</title>
+  <title>Invoice 2026-031</title>
   <style>
     @font-face {
-      font-family: "Source Sans Pro";
-      src: url(fonts/SourceSansPro-Regular.ttf);
+      font-family: Poppins;
+      src: url(fonts/Poppins-Regular.ttf);
     }
 
     @font-face {
-      font-family: "Source Sans Pro";
-      font-weight: bold;
-      src: url(fonts/SourceSansPro-Bold.ttf);
+      font-family: Poppins;
+      font-weight: 500;
+      src: url(fonts/Poppins-Medium.ttf);
+    }
+
+    @font-face {
+      font-family: Poppins;
+      font-weight: 600;
+      src: url(fonts/Poppins-SemiBold.ttf);
     }
 
     @page {
       size: A4;
-      margin: 0.5in;
+      margin: 0 0 16mm;
+
+      @bottom-center {
+        content: "Nora Lind · Rua da Rosa 112, 1200-385 Lisboa · hello@noralind.example · noralind.example";
+        color: #a8a29e;
+        font: 7.5pt Poppins, sans-serif;
+      }
     }
 
     :root {
-      --accent: #8bc34a;
-      --accent-light: #e8f3db;
-      --muted: #777777;
+      --accent: #e4572e;
+      --ink: #1c1917;
+      --muted: #78716c;
+      --line: #e7e5e4;
+      --soft: #f5f5f4;
+      --tint: #fce4dc;
+      --deep: #b23a17;
     }
 
     body {
       margin: 0;
-      padding: 0 20px;
-      font: 12px/1 "Source Sans Pro", sans-serif;
+      font: 10pt/1.5 Poppins, sans-serif;
+      color: var(--ink);
     }
 
-    h1, h2, h3, p, address {
+    h1, h2, p, address {
       margin: 0;
       font: inherit;
     }
@@ -42,283 +58,330 @@
       text-decoration: none;
     }
 
-    /* Header */
-
-    .company {
-      display: flex;
-      align-items: flex-start;
-      margin: 20px 0 50px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 60px;
-      height: 60px;
-      margin-right: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .company address {
-      line-height: 1.7em;
-    }
-
-    .company h2 {
-      color: var(--accent);
-      font-size: 1.5em;
+    .label {
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 7.5pt;
+      font-weight: 500;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    .contact {
+    /* Header */
+
+    header {
       display: flex;
-      gap: 20px;
-      height: 60px;
-      margin-left: auto;
-      padding: 0 10px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5in 0.7in;
       background: var(--accent);
       color: white;
     }
 
-    .contact a {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 14px;
     }
 
-    .contact .icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 20px;
-      height: 20px;
+    .monogram {
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: white;
+      color: var(--accent);
+      font-size: 17pt;
+      font-weight: 600;
+      line-height: 52px;
+      text-align: center;
+    }
+
+    .brand h2 {
+      font-size: 15pt;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .title {
+      text-align: right;
+    }
+
+    .title h1 {
+      font-size: 34pt;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .title p {
+      margin-top: 4px;
+    }
+
+    main {
+      padding: 0 0.7in;
     }
 
     /* Details */
 
     .details {
       display: flex;
-      justify-content: space-between;
-      margin-bottom: 55px;
+      gap: 24px;
+      margin: 30px 0;
     }
 
-    .client {
-      line-height: 20px;
+    .details > div {
+      flex: 1;
     }
 
-    .client .name {
+    .details .client {
+      flex: 1.6;
+    }
+
+    .details .amount {
       color: var(--accent);
-    }
-
-    .invoice {
-      text-align: right;
-    }
-
-    .invoice h1 {
-      margin-bottom: 15px;
-      color: var(--accent);
-      font-size: 3em;
-      text-transform: uppercase;
+      font-size: 17pt;
+      font-weight: 600;
+      line-height: 1.2;
     }
 
     /* Items */
 
     table {
       width: 100%;
-      margin-bottom: 45px;
       border-collapse: collapse;
-      font-size: 0.9166em;
     }
 
-    th, td {
-      padding: 10px;
+    .items thead tr {
+      background: var(--tint);
+    }
+
+    .items th {
+      padding: 9px 12px;
+      color: var(--deep);
+      font-size: 7.5pt;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-align: right;
-      font-weight: normal;
-    }
-
-    .desc {
-      width: 55%;
-      text-align: left;
-    }
-
-    .qty {
-      width: 15%;
-      text-align: center;
-    }
-
-    thead th {
-      padding: 5px 10px;
-      border-bottom: 5px solid white;
-      border-right: 4px solid white;
-      background: var(--accent);
-      color: white;
       text-transform: uppercase;
     }
 
-    tbody td {
-      border-bottom: 5px solid white;
-      border-right: 4px solid var(--accent-light);
-      background: var(--accent-light);
+    .items td {
+      padding: 10px 12px;
+      text-align: right;
+      vertical-align: top;
+    }
+
+    .items tbody tr:nth-child(even) {
+      background: var(--soft);
+    }
+
+    .items th:first-child, .items td:first-child {
+      text-align: left;
+    }
+
+    .items td:first-child {
+      width: 55%;
+    }
+
+    .items strong {
+      font-weight: 600;
+    }
+
+    .items small {
+      display: block;
       color: var(--muted);
+      font-size: 8.5pt;
     }
 
-    thead th:last-child, tbody td:last-child {
-      border-right: none;
-    }
+    /* Totals */
 
-    tbody h3 {
-      margin-bottom: 5px;
-      color: var(--accent);
-      font-weight: bold;
-    }
-
-    tfoot {
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-top: 22px;
       break-inside: avoid;
     }
 
-    tfoot td {
-      padding: 5px 10px;
-      background: var(--accent-light);
+    .payment {
+      flex: 1;
+    }
+
+    .payment p:not(.label) {
+      font-weight: 500;
+    }
+
+    .payment .label:not(:first-child) {
+      margin-top: 12px;
+    }
+
+    .totals {
+      width: 45%;
+    }
+
+    .totals table td {
+      padding: 4px 12px;
+      text-align: right;
+    }
+
+    .totals table td:first-child {
       color: var(--muted);
+      text-align: left;
     }
 
-    tfoot td:first-child {
-      background: transparent;
-    }
-
-    tfoot tr:last-child td {
-      color: var(--accent);
-      font-size: 1.1818em;
-      font-weight: bold;
-    }
-
-    /* Footer */
-
-    footer {
-      margin-bottom: 20px;
+    .total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--accent);
+      color: white;
+      font-size: 14pt;
+      font-weight: 600;
     }
 
     .thanks {
-      margin-bottom: 40px;
+      margin-top: 40px;
+      font-size: 20pt;
+      font-weight: 600;
+    }
+
+    .thanks span {
       color: var(--accent);
-      font-size: 1.1667em;
-      font-weight: bold;
-    }
-
-    .notice {
-      margin-bottom: 25px;
-    }
-
-    .end {
-      padding-top: 5px;
-      border-top: 2px solid var(--accent);
-      text-align: center;
     }
   </style>
 </head>
 <body>
-  <header class="company">
-    <div class="logo"><img src="images/invoice-1-logo.svg" alt=""></div>
-    <address>
-      <h2>Company title</h2>
-      455 Foggy Heights,<br>
-      AZ 85004, US
-    </address>
-    <div class="contact">
-      <a href="tel:602-519-0450">
-        <span class="icon"><img src="images/invoice-1-phone.svg" alt=""></span>
-        (602) 519-0450
-      </a>
-      <a href="mailto:company@example.com">
-        <span class="icon"><img src="images/invoice-1-email.svg" alt=""></span>
-        company@example.com
-      </a>
+  <header>
+    <div class="brand">
+      <div class="monogram">NL</div>
+      <div>
+        <h2>Nora Lind</h2>
+        <p>Illustration &amp; lettering</p>
+      </div>
+    </div>
+    <div class="title">
+      <h1>Invoice</h1>
+      <p>No. 2026-031</p>
     </div>
   </header>
 
   <main>
     <section class="details">
-      <address class="client">
-        <p>INVOICE TO:</p>
-        <p class="name">John Doe</p>
-        <p>796 Silver Harbour, TX 79273, US</p>
-        <a href="mailto:john@example.com">john@example.com</a>
-      </address>
-      <div class="invoice">
-        <h1>Invoice 3-2-1</h1>
-        <p>Date of Invoice: 01/06/2014</p>
-        <p>Due Date: 30/06/2014</p>
+      <div class="client">
+        <p class="label">Billed to</p>
+        <address>
+          Fieldnote Press<br>
+          Rua Garrett 74<br>
+          1200-204 Lisboa, Portugal<br>
+          NIF PT 509 876 543
+        </address>
+      </div>
+      <div>
+        <p class="label">Issued</p>
+        <p>2 Dec 2026</p>
+      </div>
+      <div>
+        <p class="label">Due</p>
+        <p>16 Dec 2026</p>
+      </div>
+      <div>
+        <p class="label">Amount due</p>
+        <p class="amount">€4,305.00</p>
       </div>
     </section>
 
-    <table>
+    <table class="items">
       <thead>
         <tr>
-          <th class="desc">Description</th>
-          <th class="qty">Quantity</th>
-          <th>Unit price</th>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Price</th>
           <th>Total</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td class="desc">
-            <h3>Website Design</h3>
-            Creating a recognizable design solution based on the company's existing visual identity
+          <td>
+            <strong>Book cover illustration</strong>
+            <small>Front, spine and back cover for “The Salt Roads”</small>
           </td>
-          <td class="qty">30</td>
-          <td>$40.00</td>
-          <td>$1,200.00</td>
+          <td>1</td>
+          <td>€1,200.00</td>
+          <td>€1,200.00</td>
         </tr>
         <tr>
-          <td class="desc">
-            <h3>Website Development</h3>
-            Developing a Content Management System-based Website
+          <td>
+            <strong>Interior spot illustrations</strong>
+            <small>One black and white drawing per chapter</small>
           </td>
-          <td class="qty">80</td>
-          <td>$40.00</td>
-          <td>$3,200.00</td>
+          <td>12</td>
+          <td>€85.00</td>
+          <td>€1,020.00</td>
         </tr>
         <tr>
-          <td class="desc">
-            <h3>Search Engines Optimization</h3>
-            Optimize the site for search engines (SEO)
+          <td>
+            <strong>Chapter lettering</strong>
+            <small>Hand-lettered chapter titles</small>
           </td>
-          <td class="qty">20</td>
-          <td>$40.00</td>
-          <td>$800.00</td>
+          <td>12</td>
+          <td>€40.00</td>
+          <td>€480.00</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Endpaper map</strong>
+            <small>Two-colour map of the salt roads</small>
+          </td>
+          <td>1</td>
+          <td>€450.00</td>
+          <td>€450.00</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Revisions</strong>
+            <small>Changes after the second review (hours)</small>
+          </td>
+          <td>4</td>
+          <td>€50.00</td>
+          <td>€200.00</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Print-ready files</strong>
+            <small>CMYK conversion, bleed and final export</small>
+          </td>
+          <td>1</td>
+          <td>€150.00</td>
+          <td>€150.00</td>
         </tr>
       </tbody>
-      <tfoot>
-        <tr>
-          <td></td>
-          <td colspan="2">SUBTOTAL:</td>
-          <td>$5,200.00</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td colspan="2">TAX 25%:</td>
-          <td>$1,300.00</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td colspan="2">GRAND TOTAL:</td>
-          <td>$6,500.00</td>
-        </tr>
-      </tfoot>
     </table>
-  </main>
 
-  <footer>
-    <p class="thanks">Thank you!</p>
-    <div class="notice">
-      <p>NOTICE:</p>
-      <p>A finance charge of 1.5% will be made on unpaid balances after 30 days.</p>
-    </div>
-    <p class="end">Invoice was created on a computer and is valid without the signature and seal.</p>
-  </footer>
+    <section class="summary">
+      <div class="payment">
+        <p class="label">Bank transfer</p>
+        <p>IBAN PT50 0000 0000 0000 0000 0000 0</p>
+        <p>Reference 2026-031</p>
+        <p class="label">Terms</p>
+        <p>Payment due within 14 days.</p>
+      </div>
+      <div class="totals">
+        <table>
+          <tr>
+            <td>Subtotal</td>
+            <td>€3,500.00</td>
+          </tr>
+          <tr>
+            <td>VAT (23%)</td>
+            <td>€805.00</td>
+          </tr>
+        </table>
+        <p class="total"><span>Total</span><span>€4,305.00</span></p>
+      </div>
+    </section>
+
+    <p class="thanks">Thank you<span>.</span></p>
+  </main>
 </body>
 </html>
