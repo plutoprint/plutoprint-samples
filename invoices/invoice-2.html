@@ -1,394 +1,355 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<meta charset="utf-8">
-	<title>Invoice</title>
-	<style>
-		@font-face {
-			font-family: Source Sans Pro;
-			src: url(fonts/SourceSansPro-Regular.ttf);
-		}
+  <meta charset="utf-8">
+  <title>Invoice 3-2-1</title>
+  <style>
+    @font-face {
+      font-family: "Source Sans Pro";
+      src: url(fonts/SourceSansPro-Regular.ttf);
+    }
 
-		@font-face {
-			font-family: Source Sans Pro;
-			font-weight: bold;
-			src: url(fonts/SourceSansPro-Bold.ttf);
-		}
+    @font-face {
+      font-family: "Source Sans Pro";
+      font-weight: bold;
+      src: url(fonts/SourceSansPro-Bold.ttf);
+    }
 
-		@page {
-			size: A4;
-			margin: 0.5in;
-		}
+    @page {
+      size: A4;
+      margin: 0.5in;
+    }
 
-		body {
-			margin: 0;
-			font: 12px/1 Source Sans Pro, sans-serif;
-			color: #777777;
-		}
+    :root {
+      --accent: #2a8eac;
+      --highlight: #21bcea;
+      --gray: #bdb9b9;
+      --light: #f3f3f3;
+      --text: #777777;
+    }
 
-		h2, p, figure {
-			margin: 0;
-			font: inherit;
-		}
+    body {
+      margin: 0;
+      font: 12px/1 "Source Sans Pro", sans-serif;
+      color: var(--text);
+    }
 
-		a {
-			color: inherit;
-			text-decoration: none;
-		}
+    h1, h2, p, address {
+      margin: 0;
+      font: inherit;
+    }
 
-		th, td {
-			padding: 0;
-			text-align: left;
-			font-weight: normal;
-		}
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-		.container {
-			min-width: 500px;
-			margin: 0 auto;
-			padding: 0 30px;
-		}
+    /* Header */
 
-		.clearfix::after {
-			content: "";
-			display: table;
-			clear: both;
-		}
+    .company {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0 40px;
+      padding: 0 35px;
+    }
 
-		.left {
-			float: left;
-		}
+    .company img {
+      height: 40px;
+    }
 
-		.right {
-			float: right;
-		}
+    .company h2 {
+      margin-bottom: 5px;
+      color: var(--accent);
+      font-size: 2em;
+      font-weight: bold;
+    }
 
-		header {
-			height: 40px;
-			margin-top: 20px;
-			margin-bottom: 40px;
-			padding: 0 5px;
-		}
+    .company address {
+      color: var(--gray);
+    }
 
-		header figure {
-			float: left;
-			width: 40px;
-			margin-right: 10px;
-		}
+    .company .line {
+      display: inline-block;
+      height: 9px;
+      margin: 0 4px;
+      border-left: 1px solid var(--accent);
+    }
 
-		header figure img {
-			height: 40px;
-		}
+    /* Details */
 
-		header .company-info {
-			color: #BDB9B9;
-		}
+    .details {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      padding: 10px 35px;
+      background: var(--accent);
+      color: white;
+    }
 
-		header .company-info .title {
-			margin-bottom: 5px;
-			color: #2A8EAC;
-			font-weight: bold;
-			font-size: 2em;
-		}
+    .details address {
+      line-height: 16px;
+    }
 
-		header .company-info .line {
-			display: inline-block;
-			height: 9px;
-			margin: 0 4px;
-			border-left: 1px solid #2A8EAC;
-		}
+    .details .name {
+      font-weight: bold;
+    }
 
-		section .details {
-			min-width: 500px;
-			margin-bottom: 40px;
-			padding: 10px 35px;
-			background-color: #2A8EAC;
-			color: #ffffff;
-		}
+    .invoice {
+      text-align: right;
+    }
 
-		section .details .client {
-			width: 50%;
-			line-height: 16px;
-		}
+    .invoice h1 {
+      margin-bottom: 15px;
+      font-size: 3em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
 
-		section .details .client .name {
-			font-weight: bold;
-		}
+    /* Items */
 
-		section .details .data {
-			width: 50%;
-			text-align: right;
-		}
+    .items {
+      position: relative;
+      margin: 0 30px;
+      overflow: hidden;
+    }
 
-		section .details .title {
-			margin-bottom: 15px;
-			font-size: 3em;
-			text-transform: uppercase;
-		}
+    .items::before {
+      content: "";
+      position: absolute;
+      top: 33px;
+      left: 30px;
+      width: 90%;
+      height: 100%;
+      border-top: 2px solid var(--gray);
+      border-left: 2px solid var(--gray);
+      z-index: -1;
+    }
 
-		section .table-wrapper {
-			position: relative;
-			overflow: hidden;
-		}
+    .items table {
+      width: 100%;
+      margin-bottom: -20px;
+      table-layout: fixed;
+      border-spacing: 5px 20px;
+    }
 
-		section .table-wrapper::before {
-			content: "";
-			display: block;
-			position: absolute;
-			top: 33px;
-			left: 30px;
-			width: 90%;
-			height: 100%;
-			border-top: 2px solid #BDB9B9;
-			border-left: 2px solid #BDB9B9;
-			z-index: -1;
-		}
+    .no {
+      width: 50px;
+    }
 
-		section .no-break {
-			break-inside: avoid;
-		}
+    .desc {
+      width: 55%;
+    }
 
-		section table {
-			width: 100%;
-			margin-bottom: -20px;
-			table-layout: fixed;
-			border-spacing: 5px 20px;
-		}
+    .qty, .unit, .total {
+      width: 15%;
+    }
 
-		section table .no {
-			width: 50px;
-		}
+    th {
+      padding: 0;
+      color: white;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
 
-		section table .desc {
-			width: 55%;
-		}
+    th span {
+      display: block;
+      padding: 7px 0;
+      background: var(--gray);
+    }
 
-		section table .qty, section table .unit, section table .total {
-			width: 15%;
-		}
+    th.desc {
+      padding-left: 40px;
+    }
 
-		section table tbody.head th {
-			text-align: center;
-			color: white;
-			font-weight: bold;
-			text-transform: uppercase;
-		}
+    th.desc span {
+      width: 115px;
+    }
 
-		section table tbody.head th div {
-			display: inline-block;
-			padding: 7px 0;
-			width: 100%;
-			background: #BDB9B9;
-		}
+    td {
+      padding: 10px 5px;
+      background: var(--light);
+      text-align: center;
+    }
 
-		section table tbody.head th.desc div {
-			width: 115px;
-			margin-left: -110px;
-		}
+    td.no {
+      padding: 0;
+      background: var(--accent);
+      color: white;
+      font-size: 1.6667em;
+      font-weight: bold;
+      line-height: 50px;
+    }
 
-		section table tbody.body td {
-			padding: 10px 5px;
-			background: #F3F3F3;
-			text-align: center;
-		}
+    td.desc {
+      padding: 0 5px;
+      background: transparent;
+      text-align: left;
+    }
 
-		section table tbody.body .no {
-			padding: 0;
-			background-color: #2A8EAC;
-			color: #ffffff;
-			font-size: 1.66666666666667em;
-			font-weight: bold;
-			line-height: 50px;
-		}
+    td.total {
+      color: var(--accent);
+      font-weight: bold;
+    }
 
-		section table tbody.body .desc {
-			padding-top: 0;
-			padding-bottom: 0;
-			background-color: transparent;
-			color: #777787;
-			text-align: left;
-		}
+    /* Totals */
 
-		section table tbody.body .total {
-			color: #2A8EAC;
-			font-weight: bold;
-		}
+    .totals {
+      width: 168px;
+      margin: 40px 35px 40px auto;
+      break-inside: avoid;
+    }
 
-		section table.grand-total {
-			margin-top: 40px;
-			margin-bottom: 40px;
-			border-collapse: collapse;
-		}
+    .totals table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--accent);
+      color: white;
+    }
 
-		section table.grand-total tbody td {
-			padding: 0 10px 10px;
-			background-color: #2A8EAC;
-			color: #ffffff;
-			text-align: right;
-		}
+    .totals th, .totals td {
+      padding: 0 10px 10px;
+      background: none;
+      color: white;
+      font-weight: normal;
+      text-align: right;
+      text-transform: none;
+    }
 
-		section table.grand-total tbody td.no, section table.grand-total tbody td.desc, section table.grand-total tbody td.qty {
-			background-color: transparent;
-		}
+    .totals tr:first-child > * {
+      padding-top: 10px;
+    }
 
-		section table.grand-total tbody td.total, section table.grand-total tbody td.grand-total {
-			border-right: 5px solid #ffffff;
-		}
+    .totals th {
+      border-right: 1px solid #5aaac2;
+    }
 
-		section table.grand-total tbody td.grand-total {
-			padding: 0;
-			font-size: 1.16666666666667em;
-			font-weight: bold;
-			background-color: transparent;
-		}
+    .grand-total {
+      padding: 10px 5px;
+      background: var(--highlight);
+      color: white;
+      font-size: 1.1667em;
+      font-weight: bold;
+      text-align: right;
+    }
 
-		section table.grand-total tbody td.grand-total div {
-			float: right;
-			padding: 10px 5px;
-			background-color: #21BCEA;
-		}
+    .grand-total span {
+      margin-right: 5px;
+    }
 
-		section table.grand-total tbody td.grand-total div span {
-			margin-right: 5px;
-		}
+    /* Footer */
 
-		section table.grand-total tbody tr:first-child td {
-			padding-top: 10px;
-		}
+    footer {
+      margin: 0 30px 20px;
+      padding: 0 5px;
+    }
 
-		footer {
-			margin-bottom: 20px;
-			padding: 0 5px;
-		}
+    .thanks {
+      margin-bottom: 40px;
+      color: var(--accent);
+      font-size: 1.1667em;
+      font-weight: bold;
+    }
 
-		footer .thanks {
-			margin-bottom: 40px;
-			color: #2A8EAC;
-			font-size: 1.16666666666667em;
-			font-weight: bold;
-		}
+    .notice {
+      margin-bottom: 25px;
+    }
 
-		footer .notice {
-			margin-bottom: 25px;
-		}
-
-		footer .end {
-			padding-top: 5px;
-			border-top: 2px solid #2A8EAC;
-			text-align: center;
-		}
-	</style>
+    .end {
+      padding-top: 5px;
+      border-top: 2px solid var(--accent);
+      text-align: center;
+    }
+  </style>
 </head>
-
 <body>
-	<header class="clearfix">
-		<div class="container">
-			<figure>
-				<img src="images/invoice-2-logo.svg" alt="">
-			</figure>
-			<div class="company-info">
-				<h2 class="title">Company Name</h2>
-				<span>455 Foggy Heights, AZ 85004, US</span>
-				<span class="line"></span>
-				<a href="tel:602-519-0450">(602) 519-0450</a>
-				<span class="line"></span>
-				<a href="mailto:company@example.com">company@example.com</a>
-			</div>
-		</div>
-	</header>
+  <header class="company">
+    <img src="images/invoice-2-logo.svg" alt="">
+    <div>
+      <h2>Company Name</h2>
+      <address>
+        455 Foggy Heights, AZ 85004, US
+        <span class="line"></span>
+        <a href="tel:602-519-0450">(602) 519-0450</a>
+        <span class="line"></span>
+        <a href="mailto:company@example.com">company@example.com</a>
+      </address>
+    </div>
+  </header>
 
-	<section>
-		<div class="details clearfix">
-			<div class="client left">
-				<p>INVOICE TO:</p>
-				<p class="name">John Doe</p>
-				<p>
-					796 Silver Harbour,<br>
-					TX 79273, US
-				</p>
-				<a href="mailto:john@example.com">john@example.com</a>
-			</div>
-			<div class="data right">
-				<div class="title">Invoice 3-2-1</div>
-				<div>
-					Date of Invoice: 01/06/2014<br>
-					Due Date: 30/06/2014
-				</div>
-			</div>
-		</div>
-		<div class="container">
-			<div class="table-wrapper">
-				<table>
-					<tbody class="head">
-						<tr>
-							<th class="no"></th>
-							<th class="desc"><div>Description</div></th>
-							<th class="qty"><div>Quantity</div></th>
-							<th class="unit"><div>Unit price</div></th>
-							<th class="total"><div>Total</div></th>
-						</tr>
-					</tbody>
-					<tbody class="body">
-						<tr>
-							<td class="no">01</td>
-							<td class="desc">Creating a recognizable design solution based on the company's existing visual identity</td>
-							<td class="qty">30</td>
-							<td class="unit">$40.00</td>
-							<td class="total">$1,200.00</td>
-						</tr>
-						<tr>
-							<td class="no">02</td>
-							<td class="desc">Developing a Content Management System-based Website</td>
-							<td class="qty">80</td>
-							<td class="unit">$40.00</td>
-							<td class="total">$3,200.00</td>
-						</tr>
-						<tr>
-							<td class="no">03</td>
-							<td class="desc">Optimize the site for search engines (SEO)</td>
-							<td class="qty">20</td>
-							<td class="unit">$40.00</td>
-							<td class="total">$800.00</td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
-			<div class="no-break">
-				<table class="grand-total">
-					<tbody>
-						<tr>
-							<td class="no"></td>
-							<td class="desc"></td>
-							<td class="qty"></td>
-							<td class="unit">SUBTOTAL:</td>
-							<td class="total">$5,200.00</td>
-						</tr>
-						<tr>
-							<td class="no"></td>
-							<td class="desc"></td>
-							<td class="qty"></td>
-							<td class="unit">TAX 25%:</td>
-							<td class="total">$1,300.00</td>
-						</tr>
-						<tr>
-							<td class="grand-total" colspan="5"><div><span>GRAND TOTAL:</span>$6,500.00</div></td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
-		</div>
-	</section>
+  <main>
+    <section class="details">
+      <address>
+        <p>INVOICE TO:</p>
+        <p class="name">John Doe</p>
+        <p>796 Silver Harbour,<br>TX 79273, US</p>
+        <a href="mailto:john@example.com">john@example.com</a>
+      </address>
+      <div class="invoice">
+        <h1>Invoice 3-2-1</h1>
+        <p>Date of Invoice: 01/06/2014</p>
+        <p>Due Date: 30/06/2014</p>
+      </div>
+    </section>
 
-	<footer>
-		<div class="container">
-			<div class="thanks">Thank you!</div>
-			<div class="notice">
-				<div>NOTICE:</div>
-				<div>A finance charge of 1.5% will be made on unpaid balances after 30 days.</div>
-			</div>
-			<div class="end">Invoice was created on a computer and is valid without the signature and seal.</div>
-		</div>
-	</footer>
+    <div class="items">
+      <table>
+        <thead>
+          <tr>
+            <th class="no"></th>
+            <th class="desc"><span>Description</span></th>
+            <th class="qty"><span>Quantity</span></th>
+            <th class="unit"><span>Unit price</span></th>
+            <th class="total"><span>Total</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="no">01</td>
+            <td class="desc">Creating a recognizable design solution based on the company's existing visual identity</td>
+            <td class="qty">30</td>
+            <td class="unit">$40.00</td>
+            <td class="total">$1,200.00</td>
+          </tr>
+          <tr>
+            <td class="no">02</td>
+            <td class="desc">Developing a Content Management System-based Website</td>
+            <td class="qty">80</td>
+            <td class="unit">$40.00</td>
+            <td class="total">$3,200.00</td>
+          </tr>
+          <tr>
+            <td class="no">03</td>
+            <td class="desc">Optimize the site for search engines (SEO)</td>
+            <td class="qty">20</td>
+            <td class="unit">$40.00</td>
+            <td class="total">$800.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
+    <div class="totals">
+      <table>
+        <tr>
+          <th>SUBTOTAL:</th>
+          <td>$5,200.00</td>
+        </tr>
+        <tr>
+          <th>TAX 25%:</th>
+          <td>$1,300.00</td>
+        </tr>
+      </table>
+      <p class="grand-total"><span>GRAND TOTAL:</span> $6,500.00</p>
+    </div>
+  </main>
+
+  <footer>
+    <p class="thanks">Thank you!</p>
+    <div class="notice">
+      <p>NOTICE:</p>
+      <p>A finance charge of 1.5% will be made on unpaid balances after 30 days.</p>
+    </div>
+    <p class="end">Invoice was created on a computer and is valid without the signature and seal.</p>
+  </footer>
 </body>
-
 </html>
