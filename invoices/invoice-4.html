@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Invoice INV-2026-0142</title>
+  <style>
+    @font-face {
+      font-family: "Source Sans Pro";
+      src: url(fonts/SourceSansPro-Regular.ttf);
+    }
+
+    @font-face {
+      font-family: "Source Sans Pro";
+      font-weight: bold;
+      src: url(fonts/SourceSansPro-Bold.ttf);
+    }
+
+    @page {
+      size: A4;
+      margin: 16mm 16mm 20mm;
+
+      @bottom-left {
+        content: "Lumen Studio Ltd · Company no. 08812345 · VAT GB 284 1947 63";
+        color: #9ca3af;
+        font: 8pt "Source Sans Pro", sans-serif;
+      }
+
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        color: #9ca3af;
+        font: 8pt "Source Sans Pro", sans-serif;
+      }
+    }
+
+    :root {
+      --accent: #4338ca;
+      --accent-soft: #eef2ff;
+      --gold: #fbbf24;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+    }
+
+    body {
+      margin: 0;
+      font: 10pt/1.45 "Source Sans Pro", sans-serif;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1, h2, h3, p, address {
+      margin: 0;
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .label {
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 7.5pt;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Header */
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 18px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand h2 {
+      font-size: 18pt;
+      font-weight: bold;
+      line-height: 1.1;
+    }
+
+    .brand p {
+      color: var(--muted);
+    }
+
+    .title {
+      text-align: right;
+    }
+
+    .title h1 {
+      color: var(--accent);
+      font-size: 28pt;
+      font-weight: bold;
+      line-height: 1;
+      letter-spacing: 0.04em;
+    }
+
+    .title p {
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    /* Parties and summary */
+
+    .parties {
+      display: flex;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .parties > * {
+      flex: 1;
+    }
+
+    .summary {
+      padding: 14px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: white;
+    }
+
+    .summary .label {
+      color: #c7d2fe;
+    }
+
+    .summary .amount {
+      font-size: 20pt;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .summary .due {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #6366f1;
+    }
+
+    /* Items */
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .items th {
+      padding: 8px 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 7.5pt;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .items th:first-child {
+      border-radius: 6px 0 0 6px;
+      text-align: left;
+    }
+
+    .items th:last-child {
+      border-radius: 0 6px 6px 0;
+    }
+
+    .items td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      vertical-align: top;
+    }
+
+    .items td:first-child {
+      text-align: left;
+    }
+
+    .items tr {
+      break-inside: avoid;
+    }
+
+    .items h3 {
+      font-weight: bold;
+    }
+
+    .items p {
+      color: var(--muted);
+      font-size: 9pt;
+    }
+
+    /* Totals */
+
+    .totals {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+      break-inside: avoid;
+    }
+
+    .totals table {
+      width: 44%;
+    }
+
+    .totals td {
+      padding: 5px 10px;
+      text-align: right;
+    }
+
+    .totals td:first-child {
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .totals .total td {
+      padding-top: 10px;
+      border-top: 2px solid var(--ink);
+      color: var(--ink);
+      font-size: 13pt;
+      font-weight: bold;
+    }
+
+    /* Payment */
+
+    .payment {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-top: 28px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      break-inside: avoid;
+    }
+
+    .payment > div {
+      flex: 1;
+    }
+
+    .payment dl {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0;
+    }
+
+    .payment dt {
+      width: 32%;
+      color: var(--muted);
+    }
+
+    .payment dd {
+      width: 68%;
+      margin: 0;
+      font-weight: bold;
+    }
+
+    .qr {
+      text-align: center;
+      color: var(--muted);
+      font-size: 8pt;
+    }
+
+    .qr::before {
+      content: -pluto-qrcode("https://pay.example.com/lumen/INV-2026-0142", #4338ca);
+      display: block;
+      width: 84px;
+      height: 84px;
+      margin-bottom: 4px;
+    }
+
+    /* Notes */
+
+    .notes {
+      display: flex;
+      gap: 24px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 9pt;
+    }
+
+    .notes > div {
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="images/invoice-4-logo.svg" alt="">
+      <div>
+        <h2>Lumen Studio</h2>
+        <p>Brand &amp; digital design</p>
+      </div>
+    </div>
+    <div class="title">
+      <h1>INVOICE</h1>
+      <p>INV-2026-0142</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="parties">
+      <div>
+        <p class="label">From</p>
+        <address>
+          <strong>Lumen Studio Ltd</strong><br>
+          14 Canal Wharf, Leeds LS11 5PS<br>
+          United Kingdom<br>
+          <a href="mailto:billing@lumen.example">billing@lumen.example</a>
+        </address>
+      </div>
+      <div>
+        <p class="label">Billed to</p>
+        <address>
+          <strong>Harbour &amp; Pine Coffee Co.</strong><br>
+          Attn. Maya Okafor<br>
+          221 Market Street, Bristol BS1 4DJ<br>
+          United Kingdom
+        </address>
+      </div>
+      <div class="summary">
+        <p class="label">Amount due</p>
+        <p class="amount">£11,434.20</p>
+        <div class="due">
+          <span>Issued 1 Dec 2026</span>
+          <span>Due 31 Dec 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <table class="items">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Qty</th>
+          <th>Rate</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <h3>Brand identity</h3>
+            <p>Logo, colour palette, typography and a 24-page brand guide</p>
+          </td>
+          <td>1</td>
+          <td>£2,400.00</td>
+          <td>£2,400.00</td>
+        </tr>
+        <tr>
+          <td>
+            <h3>Website design</h3>
+            <p>Desktop and mobile layouts for eight pages</p>
+          </td>
+          <td>8</td>
+          <td>£350.00</td>
+          <td>£2,800.00</td>
+        </tr>
+        <tr>
+          <td>
+            <h3>Front-end development</h3>
+            <p>Responsive build, online ordering and store locator (hours)</p>
+          </td>
+          <td>42</td>
+          <td>£85.00</td>
+          <td>£3,570.00</td>
+        </tr>
+        <tr>
+          <td>
+            <h3>Content migration</h3>
+            <p>Menus, recipes and blog posts from the old site (hours)</p>
+          </td>
+          <td>12</td>
+          <td>£60.00</td>
+          <td>£720.00</td>
+        </tr>
+        <tr>
+          <td>
+            <h3>Hosting and maintenance</h3>
+            <p>Managed hosting, backups and updates (months)</p>
+          </td>
+          <td>12</td>
+          <td>£45.00</td>
+          <td>£540.00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="totals">
+      <table>
+        <tr>
+          <td>Subtotal</td>
+          <td>£10,030.00</td>
+        </tr>
+        <tr>
+          <td>Returning client discount (5%)</td>
+          <td>−£501.50</td>
+        </tr>
+        <tr>
+          <td>VAT (20%)</td>
+          <td>£1,905.70</td>
+        </tr>
+        <tr class="total">
+          <td>Total due</td>
+          <td>£11,434.20</td>
+        </tr>
+      </table>
+    </div>
+
+    <section class="payment">
+      <div>
+        <p class="label">Payment details</p>
+        <dl>
+          <dt>Bank</dt>
+          <dd>Northbank plc</dd>
+          <dt>Account name</dt>
+          <dd>Lumen Studio Ltd</dd>
+          <dt>Sort code</dt>
+          <dd>00-00-00</dd>
+          <dt>Account number</dt>
+          <dd>00000000</dd>
+          <dt>Reference</dt>
+          <dd>INV-2026-0142</dd>
+        </dl>
+      </div>
+      <p class="qr">Scan to pay online</p>
+    </section>
+
+    <section class="notes">
+      <div>
+        <p class="label">Terms</p>
+        <p>Payment is due within 30 days. Late payments may incur interest at 4% above the Bank of England base rate.</p>
+      </div>
+      <div>
+        <p class="label">Notes</p>
+        <p>Thank you for choosing Lumen Studio. Questions about this invoice? Write to billing@lumen.example.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
