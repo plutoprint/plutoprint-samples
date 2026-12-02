@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Riverton Ledger, Tuesday, December 1, 2026</title>
+  <style>
+    @font-face {
+      font-family: "UnifrakturMaguntia";
+      src: url(fonts/UnifrakturMaguntia-Book.ttf);
+    }
+
+    @font-face {
+      font-family: "Libre Caslon Text";
+      src: url(fonts/LibreCaslonText-Regular.ttf);
+    }
+
+    @font-face {
+      font-family: "Libre Caslon Text";
+      font-weight: bold;
+      src: url(fonts/LibreCaslonText-Bold.ttf);
+    }
+
+    @font-face {
+      font-family: "Libre Franklin";
+      src: url(fonts/LibreFranklin-Regular.ttf);
+    }
+
+    @font-face {
+      font-family: "Libre Franklin";
+      font-weight: 600;
+      src: url(fonts/LibreFranklin-SemiBold.ttf);
+    }
+
+    @font-face {
+      font-family: "Libre Franklin";
+      font-weight: bold;
+      src: url(fonts/LibreFranklin-Bold.ttf);
+    }
+
+    @font-face {
+      font-family: "Libre Franklin";
+      font-weight: 800;
+      src: url(fonts/LibreFranklin-ExtraBold.ttf);
+    }
+
+    @page {
+      size: A3;
+      margin: 12mm 14mm 14mm;
+      background: #fbf8f2;
+
+      @bottom-left {
+        content: "The Riverton Ledger";
+        color: #6b6459;
+        font: 7.5pt "Libre Franklin", sans-serif;
+      }
+
+      @bottom-right {
+        content: "A1";
+        color: #6b6459;
+        font: bold 7.5pt "Libre Franklin", sans-serif;
+      }
+    }
+
+    :root {
+      --ink: #1b1a17;
+      --muted: #6b6459;
+      --rule: #1b1a17;
+      --hair: #cfc7b8;
+      --red: #b3261e;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 9pt/1.42 "Libre Caslon Text", serif;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+      font: inherit;
+    }
+
+    p + p {
+      text-indent: 1.2em;
+    }
+
+    .sans {
+      font-family: "Libre Franklin", sans-serif;
+    }
+
+    /* Masthead */
+
+    .folio {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 2mm;
+      border-bottom: 1px solid var(--rule);
+      font: 7.5pt "Libre Franklin", sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nameplate {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3mm 0 2mm;
+    }
+
+    .nameplate h1 {
+      font: 58pt/1 "UnifrakturMaguntia", serif;
+      text-align: center;
+    }
+
+    .ear {
+      width: 42mm;
+      font: 7.5pt/1.35 "Libre Franklin", sans-serif;
+    }
+
+    .ear strong {
+      display: block;
+      font-size: 8.5pt;
+    }
+
+    .ear.end {
+      text-align: right;
+    }
+
+    .edition {
+      display: flex;
+      justify-content: space-between;
+      padding: 1.5mm 0;
+      border-top: 3px double var(--rule);
+      border-bottom: 1px solid var(--rule);
+      font: 7.5pt "Libre Franklin", sans-serif;
+    }
+
+    .edition em {
+      color: var(--red);
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Stories */
+
+    .front {
+      display: flex;
+      gap: 6mm;
+      margin-top: 5mm;
+    }
+
+    .main {
+      flex: 1;
+    }
+
+    .kicker {
+      color: var(--red);
+      font: 700 7.5pt "Libre Franklin", sans-serif;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .story h2 {
+      margin-top: 1mm;
+      font-weight: 700;
+      line-height: 1.08;
+    }
+
+    .deck {
+      margin-top: 2mm;
+      color: #3d3a34;
+      font-size: 11pt;
+      line-height: 1.35;
+    }
+
+    .byline {
+      margin: 2.5mm 0 2.5mm;
+      color: var(--muted);
+      font: 600 7.5pt "Libre Franklin", sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .text {
+      column-gap: 5mm;
+      column-rule: 1px solid var(--hair);
+      text-align: justify;
+    }
+
+    .lead h2 {
+      font-size: 34pt;
+    }
+
+    .lead .text {
+      column-count: 3;
+    }
+
+    .lead .text > p:first-child::first-letter {
+      float: left;
+      margin: 1mm 1.5mm 0 0;
+      font-size: 34pt;
+      font-weight: 700;
+      line-height: 0.8;
+    }
+
+    figure {
+      margin: 3mm 0;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+    }
+
+    figcaption {
+      margin-top: 1.5mm;
+      color: var(--muted);
+      font: 7.5pt/1.4 "Libre Franklin", sans-serif;
+    }
+
+    .jump {
+      margin-top: 2mm;
+      color: var(--muted);
+      font: 600 7.5pt "Libre Franklin", sans-serif;
+      text-align: right;
+    }
+
+    .row {
+      display: flex;
+      gap: 6mm;
+      margin-top: 5mm;
+      padding-top: 4mm;
+      border-top: 1px solid var(--rule);
+    }
+
+    .row .story {
+      flex: 1;
+    }
+
+    .row .story + .story {
+      padding-left: 6mm;
+      border-left: 1px solid var(--hair);
+    }
+
+    .row h2 {
+      font-size: 17pt;
+    }
+
+    .row .text {
+      column-count: 2;
+    }
+
+    .row.short h2 {
+      font-size: 13pt;
+    }
+
+    .row.short .text {
+      column-count: 1;
+    }
+
+    /* Sidebar */
+
+    .side {
+      width: 62mm;
+      padding-left: 6mm;
+      border-left: 1px solid var(--rule);
+    }
+
+    .side h3 {
+      padding-bottom: 1.5mm;
+      border-bottom: 2px solid var(--rule);
+      font: 800 9pt "Libre Franklin", sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brief {
+      padding: 2.5mm 0;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .brief h4 {
+      margin: 0 0 0.5mm;
+      font-size: 10pt;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .weather {
+      margin-top: 5mm;
+    }
+
+    .forecast {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2.5mm;
+      font-family: "Libre Franklin", sans-serif;
+      text-align: center;
+    }
+
+    .forecast div {
+      width: 30%;
+    }
+
+    .forecast p {
+      font-size: 7.5pt;
+    }
+
+    .forecast strong {
+      display: block;
+      font-size: 15pt;
+      line-height: 1.2;
+    }
+
+    .forecast span {
+      color: var(--muted);
+      font-size: 7.5pt;
+    }
+
+    .inside {
+      margin-top: 5mm;
+    }
+
+    .inside ul {
+      margin: 2mm 0 0;
+      padding: 0;
+      list-style: none;
+      font: 8.5pt/1.3 "Libre Franklin", sans-serif;
+    }
+
+    .inside li {
+      display: flex;
+      justify-content: space-between;
+      padding: 1.2mm 0;
+      border-bottom: 1px dotted var(--hair);
+    }
+
+    .inside li b {
+      color: var(--red);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="folio">
+      <span>Vol. CXXIV · No. 41,207</span>
+      <span>Riverton, Tuesday, December 1, 2026</span>
+      <span>$2.00</span>
+    </div>
+
+    <div class="nameplate">
+      <p class="ear"><strong>“All the news that floats”</strong>Serving the river towns<br>since 1902</p>
+      <h1>The Riverton Ledger</h1>
+      <p class="ear end"><strong>Late City Edition</strong>Clear and mild today, 19°<br>Weather details, A2</p>
+    </div>
+
+    <div class="edition">
+      <em>Today</em>
+      <span>Ferries go electric · Ridge Street library reopens · Rovers lift the Coastal Cup</span>
+      <span>riverton-ledger.example</span>
+    </div>
+  </header>
+
+  <div class="front">
+    <div class="main">
+      <article class="story lead">
+        <p class="kicker">Transport</p>
+        <h2>Solar Ferries Take Over the Harbour Crossing</h2>
+        <p class="deck">Two electric boats begin service between Old Quay and Eastbank today, cutting the crossing to twelve minutes and taking the last diesel engines off the river.</p>
+        <p class="byline">By Ada Mensah, Transport Correspondent</p>
+
+        <figure>
+          <img src="images/newspaper-1-ferry.svg" alt="The ferry Lantern crossing the harbour at dawn">
+          <figcaption>The Lantern, the first of the two new ferries, on a trial crossing last week. Each boat carries 180 passengers and forty bicycles.</figcaption>
+        </figure>
+
+        <div class="text">
+          <p>At a quarter past six this morning, the ferry Lantern will slip its moorings at Old Quay without a sound. For the first time since the harbour crossing opened in 1921, no one on board will smell diesel, and no one on either bank will hear the engine.</p>
+          <p>The Lantern and its sister boat, the Wren, are the city’s first electric ferries. Their roofs are covered in solar panels, and each boat charges at the quay while passengers board. On a sunny day, the harbour authority says, the panels alone supply a fifth of the power for the run.</p>
+          <p>“People have been asking us for a quieter, cleaner crossing for twenty years,” said Teodora Banks, who chairs the harbour board. “Now the boats are here, and they are faster than the old ones too.”</p>
+          <p>The crossing will take twelve minutes, down from eighteen, and boats will leave every ten minutes at rush hour. Fares stay at $1.50, and children under twelve ride free until the end of January.</p>
+          <p>The two boats were built at the Eastbank yard over eighteen months, at a cost of $14 million. Most of that money came from the state’s clean transport fund. The rest was raised by the city through a harbour bond that voters approved in 2024.</p>
+          <p>Commuters who tried the trial runs last week were mostly pleased. Marcus Oyelaran, who crosses every morning to his bakery on Eastbank, said he could finally hear the gulls. “I used to put my coat over my ears,” he said. “Today I could hear myself think.”</p>
+          <p>Not everyone is convinced. Some fishermen worry that the wake of the faster boats will disturb their nets near the breakwater, and the harbour board has agreed to study the route over the winter. Others asked why the old ferry, the Marigold, could not be converted rather than retired.</p>
+          <p>Ms. Banks said the Marigold will not be scrapped. It will be repainted and moored at Old Quay as a floating museum of the crossing, with a café on its upper deck, from next summer.</p>
+          <p>The city plans to add a third electric boat in 2028, on a new route to the island park at Heron Point.</p>
+        </div>
+        <p class="jump">Continued on Page A4</p>
+      </article>
+    </div>
+
+    <aside class="side">
+      <h3>In Brief</h3>
+      <div class="brief">
+        <h4>Night buses return to the hill routes</h4>
+        <p>Routes 12 and 14 will run every half hour after midnight from Friday, after a two-year pause.</p>
+      </div>
+      <div class="brief">
+        <h4>School choir heads to the national final</h4>
+        <p>The Westgate Primary choir won the regional round on Saturday and will sing in the capital in March.</p>
+      </div>
+      <div class="brief">
+        <h4>Bridge lane closures this weekend</h4>
+        <p>One lane of the Mill Bridge will close on Saturday and Sunday for resurfacing. Expect delays at noon.</p>
+      </div>
+      <div class="brief">
+        <h4>Record crowds at the winter market</h4>
+        <p>More than 30,000 people visited the market on Founders Square in its opening weekend, organizers said.</p>
+      </div>
+
+      <section class="weather">
+        <h3>Weather</h3>
+        <div class="forecast">
+          <div>
+            <p>Today</p>
+            <strong>19°</strong>
+            <span>Clear</span>
+          </div>
+          <div>
+            <p>Wed</p>
+            <strong>17°</strong>
+            <span>Breezy</span>
+          </div>
+          <div>
+            <p>Thu</p>
+            <strong>14°</strong>
+            <span>Showers</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="inside">
+        <h3>Inside</h3>
+        <ul>
+          <li>City <b>A3</b></li>
+          <li>Business <b>B1</b></li>
+          <li>Arts &amp; Books <b>C1</b></li>
+          <li>Opinion <b>A12</b></li>
+          <li>Sports <b>D1</b></li>
+          <li>Puzzles <b>C8</b></li>
+          <li>Classifieds <b>E1</b></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <div class="row">
+    <article class="story">
+      <p class="kicker">City</p>
+      <h2>Ridge Street Library Opens Its Doors Again After a Long Restoration</h2>
+      <p class="byline">By Jonah Whitfield</p>
+      <div class="text">
+        <p>Three years, two new roofs and one stubborn family of owls later, the Ridge Street Library reopened on Monday with a queue that stretched around the block.</p>
+        <p>The 1911 building was closed in 2023 after a storm tore away part of the roof and soaked the reading room. Restorers have since rebuilt the dome, cleaned the stained glass and made the whole building accessible, with a lift to every floor.</p>
+        <p>The owls, which had nested in the bell tower, were moved to a new box in the garden. Librarians say they have already been seen there at dusk.</p>
+        <p>The library is open every day from nine until eight, and the children’s room hosts story time on Saturday mornings.</p>
+      </div>
+    </article>
+
+    <article class="story">
+      <p class="kicker">Sports</p>
+      <h2>Rovers Take the Coastal Cup in Extra Time</h2>
+      <p class="byline">By Priya Nandakumar</p>
+      <div class="text">
+        <p>Riverton Rovers won the Coastal Cup for the first time in eleven years on Sunday, beating Saltmarsh United 2–1 after extra time in front of a full house at Quayside Park.</p>
+        <p>Saltmarsh led at half time, but Rovers captain Elena Duarte headed in an equalizer with eight minutes left. In the second half of extra time, the teenage striker Kofi Ansah turned on the edge of the box and curled the winner into the far corner.</p>
+        <p>Fans gathered on the quay late into the night. The team will parade the trophy along River Street on Saturday at noon.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="row short">
+    <article class="story">
+      <p class="kicker">Business</p>
+      <h2>Eastbank Yard Hires 120 After New Boat Orders</h2>
+      <p class="byline">By Samir Haddad</p>
+      <div class="text">
+        <p>The shipyard that built the new ferries has won orders for four more electric boats from towns down the coast, and will take on 120 workers next year. Half of the new places are apprenticeships for school leavers.</p>
+      </div>
+    </article>
+
+    <article class="story">
+      <p class="kicker">Arts</p>
+      <h2>Harbour Light Festival Returns for Its Tenth Year</h2>
+      <p class="byline">By Lucía Ferreira</p>
+      <div class="text">
+        <p>Lanterns, music and a parade of lit boats will fill the waterfront from December 18 to 21. This year the new ferries will lead the parade, decked in strings of lights powered by their own panels.</p>
+      </div>
+    </article>
+
+    <article class="story">
+      <p class="kicker">Opinion</p>
+      <h2>A Quieter River Is Worth the Wait</h2>
+      <p class="byline">The Editorial Board</p>
+      <div class="text">
+        <p>The new ferries took longer and cost more than promised. But a crossing that is faster, cleaner and quiet enough to hear the gulls is a fair reward for the patience of the people who use it every day.</p>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
