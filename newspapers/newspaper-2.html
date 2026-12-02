@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Meridian, Wednesday, December 2, 2026</title>
+  <style>
+    @font-face {
+      font-family: "Abril Fatface";
+      src: url(fonts/AbrilFatface-Regular.ttf);
+    }
+
+    @font-face {
+      font-family: "IBM Plex Serif";
+      src: url(fonts/IBMPlexSerif-Regular.ttf);
+    }
+
+    @font-face {
+      font-family: "IBM Plex Serif";
+      font-style: italic;
+      src: url(fonts/IBMPlexSerif-Italic.ttf);
+    }
+
+    @font-face {
+      font-family: "IBM Plex Serif";
+      font-weight: bold;
+      src: url(fonts/IBMPlexSerif-Bold.ttf);
+    }
+
+    @font-face {
+      font-family: "IBM Plex Sans Condensed";
+      src: url(fonts/IBMPlexSansCondensed-Regular.ttf);
+    }
+
+    @font-face {
+      font-family: "IBM Plex Sans Condensed";
+      font-weight: 500;
+      src: url(fonts/IBMPlexSansCondensed-Medium.ttf);
+    }
+
+    @font-face {
+      font-family: "IBM Plex Sans Condensed";
+      font-weight: bold;
+      src: url(fonts/IBMPlexSansCondensed-Bold.ttf);
+    }
+
+    @page {
+      size: 315mm 470mm;
+      margin: 12mm 13mm 14mm;
+      background: #fcebdc;
+
+      @bottom-left {
+        content: "The Meridian · World Edition";
+        color: #6e5f55;
+        font: 7.5pt "IBM Plex Sans Condensed", sans-serif;
+      }
+
+      @bottom-right {
+        content: "1";
+        color: #6e5f55;
+        font: bold 7.5pt "IBM Plex Sans Condensed", sans-serif;
+      }
+    }
+
+    :root {
+      --ink: #1f1a17;
+      --muted: #6e5f55;
+      --rule: #1f1a17;
+      --hair: #dcc3b0;
+      --claret: #8e1b3b;
+      --teal: #0d5c63;
+      --up: #0b7a4f;
+      --down: #b3261e;
+      --tint: #f6dcc7;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 9pt/1.45 "IBM Plex Serif", serif;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+      font: inherit;
+    }
+
+    p + p {
+      text-indent: 1.2em;
+    }
+
+    .up {
+      color: var(--up);
+    }
+
+    .down {
+      color: var(--down);
+    }
+
+    /* Masthead */
+
+    .folio {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 2mm;
+      color: var(--muted);
+      font: 500 7.5pt "IBM Plex Sans Condensed", sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nameplate {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 2mm 0 3mm;
+      border-top: 4px solid var(--claret);
+    }
+
+    .nameplate h1 {
+      color: var(--claret);
+      font: 66pt/1 "Abril Fatface", serif;
+      letter-spacing: -0.01em;
+    }
+
+    .motto {
+      width: 70mm;
+      padding-bottom: 2mm;
+      font: 8pt/1.4 "IBM Plex Sans Condensed", sans-serif;
+      text-align: right;
+    }
+
+    .motto strong {
+      display: block;
+      color: var(--claret);
+      font-size: 10pt;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* Market strip */
+
+    .markets {
+      display: flex;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      font-family: "IBM Plex Sans Condensed", sans-serif;
+    }
+
+    .markets div {
+      flex: 1;
+      padding: 2mm 3mm;
+    }
+
+    .markets div + div {
+      border-left: 1px solid var(--hair);
+    }
+
+    .markets span {
+      display: block;
+      color: var(--muted);
+      font-size: 7pt;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .markets b {
+      font-size: 12pt;
+    }
+
+    .markets em {
+      margin-left: 1.5mm;
+      font-size: 8pt;
+      font-style: normal;
+      font-weight: bold;
+    }
+
+    /* Stories */
+
+    .front {
+      display: flex;
+      gap: 6mm;
+      margin-top: 5mm;
+    }
+
+    .main {
+      flex: 1;
+    }
+
+    .kicker {
+      color: var(--claret);
+      font: bold 7.5pt "IBM Plex Sans Condensed", sans-serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .story h2 {
+      margin-top: 1mm;
+      font-weight: bold;
+      line-height: 1.1;
+    }
+
+    .deck {
+      margin-top: 2mm;
+      color: #43382f;
+      font-size: 11.5pt;
+      font-style: italic;
+      line-height: 1.38;
+    }
+
+    .byline {
+      margin: 2.5mm 0;
+      color: var(--muted);
+      font: 500 7.5pt "IBM Plex Sans Condensed", sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .text {
+      column-gap: 5mm;
+      column-rule: 1px solid var(--hair);
+      text-align: justify;
+    }
+
+    .lead h2 {
+      font-size: 36pt;
+    }
+
+    .lead .text {
+      column-count: 3;
+    }
+
+    .chart {
+      margin: 3mm 0 4mm;
+      padding: 3mm 3mm 2mm;
+      background: var(--tint);
+    }
+
+    .chart h3 {
+      font: bold 9pt "IBM Plex Sans Condensed", sans-serif;
+    }
+
+    .chart p {
+      color: var(--muted);
+      font: 7.5pt "IBM Plex Sans Condensed", sans-serif;
+    }
+
+    .chart svg {
+      display: block;
+      width: 100%;
+      margin-top: 2mm;
+    }
+
+    .quote {
+      margin: 3mm 0;
+      padding: 2.5mm 0;
+      border-top: 2px solid var(--claret);
+      border-bottom: 1px solid var(--claret);
+      color: var(--claret);
+      font-size: 12pt;
+      font-style: italic;
+      line-height: 1.3;
+      text-align: left;
+      text-indent: 0;
+      break-inside: avoid;
+    }
+
+    .quote cite {
+      display: block;
+      margin-top: 1.5mm;
+      color: var(--muted);
+      font: 500 7pt "IBM Plex Sans Condensed", sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .row {
+      display: flex;
+      gap: 6mm;
+      margin-top: 5mm;
+      padding-top: 4mm;
+      border-top: 2px solid var(--rule);
+    }
+
+    .row .story {
+      flex: 1;
+    }
+
+    .row .story + .story {
+      padding-left: 6mm;
+      border-left: 1px solid var(--hair);
+    }
+
+    .row h2 {
+      font-size: 16pt;
+    }
+
+    .row .text {
+      column-count: 2;
+    }
+
+    .row.short h2 {
+      font-size: 12.5pt;
+    }
+
+    .row.short .text {
+      column-count: 1;
+    }
+
+    /* Sidebar */
+
+    .side {
+      width: 72mm;
+      padding-left: 6mm;
+      border-left: 1px solid var(--rule);
+    }
+
+    .side h3 {
+      padding-bottom: 1.5mm;
+      border-bottom: 2px solid var(--rule);
+      font: bold 9pt "IBM Plex Sans Condensed", sans-serif;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 1mm;
+      border-collapse: collapse;
+      font: 8pt "IBM Plex Sans Condensed", sans-serif;
+    }
+
+    th {
+      padding: 1.2mm 0;
+      color: var(--muted);
+      font-size: 6.5pt;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 1.2mm 0;
+      border-top: 1px solid var(--hair);
+      text-align: right;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+
+    td:first-child {
+      font-weight: 500;
+    }
+
+    .group td {
+      padding-top: 3mm;
+      border-top: none;
+      color: var(--claret);
+      font-size: 7pt;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .notebook {
+      margin-top: 5mm;
+      padding: 3mm 3.5mm 3.5mm;
+      background: var(--teal);
+      color: #f4ece4;
+    }
+
+    .notebook h3 {
+      border-bottom-color: #f4ece4;
+    }
+
+    .notebook h4 {
+      margin: 2.5mm 0 1.5mm;
+      font-size: 12pt;
+      font-weight: bold;
+      line-height: 1.2;
+    }
+
+    .notebook p {
+      font-size: 8.5pt;
+      line-height: 1.45;
+    }
+
+    .notebook .sign {
+      margin-top: 2mm;
+      font: 500 7pt "IBM Plex Sans Condensed", sans-serif;
+      letter-spacing: 0.08em;
+      text-indent: 0;
+      text-transform: uppercase;
+    }
+
+    .diary {
+      margin-top: 5mm;
+    }
+
+    .diary ul {
+      margin: 1.5mm 0 0;
+      padding: 0;
+      list-style: none;
+      font: 8pt/1.35 "IBM Plex Sans Condensed", sans-serif;
+    }
+
+    .diary li {
+      display: flex;
+      gap: 3mm;
+      padding: 1.5mm 0;
+      border-bottom: 1px dotted var(--hair);
+    }
+
+    .diary b {
+      width: 10mm;
+      flex: none;
+      color: var(--claret);
+    }
+
+    /* Index */
+
+    .index {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5mm;
+      padding: 2mm 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      font: 8pt "IBM Plex Sans Condensed", sans-serif;
+    }
+
+    .index b {
+      margin-left: 1mm;
+      color: var(--claret);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="folio">
+      <span>No. 38,914</span>
+      <span>Wednesday, December 2, 2026</span>
+      <span>42 crowns · Elsewhere €4.20</span>
+    </div>
+
+    <div class="nameplate">
+      <h1>The Meridian</h1>
+      <p class="motto"><strong>Business · Markets · Economy</strong>Printed in Kestrel Bay, Port Avalon<br>and Nordhaven since 1888</p>
+    </div>
+
+    <div class="markets">
+      <div><span>Meridian 400</span><b>8,412.6</b><em class="up">+1.84%</em></div>
+      <div><span>Avalon 50</span><b>21,075.3</b><em class="up">+0.92%</em></div>
+      <div><span>Nordhaven All</span><b>3,318.0</b><em class="down">−0.27%</em></div>
+      <div><span>10-yr yield</span><b>4.31%</b><em class="down">−0.24</em></div>
+      <div><span>Crown/euro</span><b>1.1764</b><em class="up">+0.41%</em></div>
+      <div><span>Brent crude</span><b>$68.40</b><em class="down">−1.12%</em></div>
+    </div>
+  </header>
+
+  <div class="front">
+    <div class="main">
+      <article class="story lead">
+        <p class="kicker">Central banks</p>
+        <h2>Bank of Kestrel Cuts Rates for the First Time in Four Years</h2>
+        <p class="deck">A half-point cut takes the base rate to 3.75 per cent and sends borrowing costs to a two-year low, as inflation falls back inside the bank’s target.</p>
+        <p class="byline">By Imogen Achterberg in Kestrel Bay and Tunde Faleye in Port Avalon</p>
+
+        <figure class="chart">
+          <h3>Borrowing costs fall ahead of the cut</h3>
+          <p>Ten-year government bond yield, end of month, per cent</p>
+          <svg viewBox="0 0 600 190" font-family="IBM Plex Sans Condensed" font-size="11">
+            <g stroke="#dcc3b0" stroke-width="1">
+              <line x1="44" y1="16" x2="576" y2="16"/>
+              <line x1="44" y1="66" x2="576" y2="66"/>
+              <line x1="44" y1="116" x2="576" y2="116"/>
+            </g>
+            <line x1="44" y1="166" x2="576" y2="166" stroke="#1f1a17" stroke-width="1"/>
+            <g fill="#6e5f55" text-anchor="end">
+              <text x="36" y="20">5.4</text>
+              <text x="36" y="70">5.0</text>
+              <text x="36" y="120">4.6</text>
+              <text x="36" y="170">4.2</text>
+            </g>
+            <g fill="#6e5f55" text-anchor="middle">
+              <text x="44" y="184">Jan</text>
+              <text x="189.1" y="184">Apr</text>
+              <text x="334.2" y="184">Jul</text>
+              <text x="479.3" y="184">Oct</text>
+              <text x="576" y="184">Dec</text>
+            </g>
+            <polygon points="44,166 44,43.5 92.4,36 140.7,27.3 189.1,38.5 237.5,59.8 285.8,68.5 334.2,76 382.5,84.8 430.9,102.3 479.3,113.5 527.6,122.3 576,152.3 576,166" fill="#8e1b3b" fill-opacity="0.12"/>
+            <polyline points="44,43.5 92.4,36 140.7,27.3 189.1,38.5 237.5,59.8 285.8,68.5 334.2,76 382.5,84.8 430.9,102.3 479.3,113.5 527.6,122.3 576,152.3" fill="none" stroke="#8e1b3b" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="576" cy="152.3" r="4" fill="#8e1b3b"/>
+            <text x="548" y="152" fill="#8e1b3b" font-weight="bold" text-anchor="end">4.31%</text>
+            <text x="140.7" y="13" fill="#1f1a17" text-anchor="middle">Peak 5.31% in March</text>
+          </svg>
+        </figure>
+
+        <div class="text">
+          <p>The Bank of Kestrel cut its base rate by half a percentage point on Tuesday, its first cut since the winter of 2022, and signalled that more could follow in the new year if prices keep cooling.</p>
+          <p>The monetary committee voted seven to two for the move, which takes the rate to 3.75 per cent. Two members wanted a smaller cut of a quarter point. Governor Halvard Brune said the vote reflected “a real change in the outlook, not a change of heart.”</p>
+          <p>Inflation fell to 2.1 per cent in October, from a peak of 7.4 per cent three years ago, and has now sat inside the bank’s target range for five months in a row. Wage growth has eased to 3.4 per cent, and the bank expects it to slow further next year.</p>
+          <p class="quote">“We held our nerve for four years. Now the numbers give us room to help households and firms.”<cite>Halvard Brune, Governor</cite></p>
+          <p>Markets had expected a smaller cut. The Meridian 400 index rose 1.8 per cent, its best day since June, led by housebuilders and retailers. The ten-year bond yield fell to 4.31 per cent, the lowest since September 2024, and the crown slipped against the euro before recovering by the close.</p>
+          <p>For borrowers, the cut should feed through quickly. Three of the four largest lenders said they would lower their variable mortgage rates from Monday. A household with a typical variable loan of 240,000 crowns will pay about 85 crowns less a month.</p>
+          <p>Savers will feel the other side. Banks are expected to trim the rates on easy-access accounts within weeks, and the national savings office said its fixed bonds would be repriced in January.</p>
+          <p>Business groups welcomed the decision. Ingrid Solberg of the Chamber of Commerce said small firms had held back on hiring and investment through the long period of high rates. “This is the signal many of them have been waiting for,” she said.</p>
+          <p>Not everyone was convinced the time was right. Opposition finance spokesman Rafael Okonkwo-Lind warned that food and energy prices could rise again over the winter, and that the bank risked “declaring victory a season too early.”</p>
+          <p>The bank’s new forecasts, published alongside the decision, show growth of 1.6 per cent next year, up from 1.1 per cent this year. Mr. Brune said the committee would “take each meeting as it comes,” and declined to say how far rates could fall.</p>
+          <p>The next decision is due on February 4.</p>
+        </div>
+        <p class="byline">Analysis, page 6 · Your mortgage, page 22</p>
+      </article>
+    </div>
+
+    <aside class="side">
+      <h3>Markets at a glance</h3>
+      <table>
+        <tr>
+          <th>Close</th>
+          <th>Level</th>
+          <th>Day</th>
+          <th>Year</th>
+        </tr>
+        <tr class="group"><td colspan="4">Equities</td></tr>
+        <tr><td>Meridian 400</td><td>8,412.6</td><td class="up">+1.84</td><td class="up">+9.6</td></tr>
+        <tr><td>Avalon 50</td><td>21,075.3</td><td class="up">+0.92</td><td class="up">+12.1</td></tr>
+        <tr><td>Nordhaven All</td><td>3,318.0</td><td class="down">−0.27</td><td class="up">+4.3</td></tr>
+        <tr><td>Euro Stoxx 50</td><td>5,682.4</td><td class="up">+0.38</td><td class="up">+7.8</td></tr>
+        <tr class="group"><td colspan="4">Bonds, yield</td></tr>
+        <tr><td>Kestrel 2-yr</td><td>3.62</td><td class="down">−0.31</td><td class="down">−1.12</td></tr>
+        <tr><td>Kestrel 10-yr</td><td>4.31</td><td class="down">−0.24</td><td class="down">−0.87</td></tr>
+        <tr><td>Avalon 10-yr</td><td>3.95</td><td class="down">−0.06</td><td class="down">−0.41</td></tr>
+        <tr class="group"><td colspan="4">Currencies</td></tr>
+        <tr><td>Crown/euro</td><td>1.1764</td><td class="up">+0.41</td><td class="down">−1.9</td></tr>
+        <tr><td>Crown/dollar</td><td>1.3418</td><td class="up">+0.22</td><td class="up">+2.4</td></tr>
+        <tr class="group"><td colspan="4">Commodities</td></tr>
+        <tr><td>Brent crude, $</td><td>68.40</td><td class="down">−1.12</td><td class="down">−8.5</td></tr>
+        <tr><td>Gold, $/oz</td><td>3,912</td><td class="up">+0.64</td><td class="up">+18.2</td></tr>
+        <tr><td>Copper, $/t</td><td>10,845</td><td class="up">+1.05</td><td class="up">+6.9</td></tr>
+      </table>
+
+      <section class="notebook">
+        <h3>Notebook</h3>
+        <h4>The cut was the easy part</h4>
+        <p>Lowering rates when inflation is on target is the simple call. The hard part comes in spring, when the winter’s energy bills show up in the figures and the committee must decide whether to keep going.</p>
+        <p>Markets now expect three more cuts by the end of next year. That looks generous. The bank has spent four years rebuilding its credibility, and it will not want to spend it in a single season.</p>
+        <p class="sign">Vera Castellano, Economics Editor</p>
+      </section>
+
+      <section class="diary">
+        <h3>Diary</h3>
+        <ul>
+          <li><b>Thu</b>Retail sales, November</li>
+          <li><b>Fri</b>Jobs report and wage data</li>
+          <li><b>Mon</b>Avalon Holdings trading update</li>
+          <li><b>Tue</b>Nordhaven inflation, November</li>
+          <li><b>Wed</b>Budget statement to parliament</li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <div class="row">
+    <article class="story">
+      <p class="kicker">Companies</p>
+      <h2>Harbourline Agrees €2.4bn Takeover of Nordic Rival Fjellcargo</h2>
+      <p class="byline">By Sigrid Mæhle</p>
+      <div class="text">
+        <p>Harbourline, the Port Avalon shipping group, has agreed to buy its Nordhaven rival Fjellcargo for €2.4bn in cash, creating the largest container operator on the northern routes.</p>
+        <p>The offer of €18.50 a share is a 31 per cent premium to Fjellcargo’s closing price on Monday. Its board has backed the deal, and the founding Lindqvist family, which owns a fifth of the shares, has agreed to sell.</p>
+        <p>The combined group will run 112 ships and handle about a quarter of the container traffic between Kestrel Bay and the Baltic ports. Competition authorities in both countries are expected to look closely at the deal, which Harbourline hopes to complete by next autumn.</p>
+      </div>
+    </article>
+
+    <article class="story">
+      <p class="kicker">Energy</p>
+      <h2>Offshore Wind Overtakes Gas in the National Grid</h2>
+      <p class="byline">By Kwame Asante-Riis</p>
+      <div class="text">
+        <p>Wind farms generated more of the country’s electricity than gas power stations in November, the first full month in which that has happened, according to figures from the grid operator.</p>
+        <p>Wind supplied 38 per cent of power over the month, against 34 per cent from gas, helped by a run of stormy weather and the opening of the Silverbank array off the east coast.</p>
+        <p>The operator warned that calm, cold spells in January would still lean on gas, and said new storage at Ravensholm would be needed before the old plants could close.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="row short">
+    <article class="story">
+      <p class="kicker">Property</p>
+      <h2>House Prices Edge Up for a Third Month</h2>
+      <p class="byline">By Amara Lindgren</p>
+      <div class="text">
+        <p>Average house prices rose 0.4 per cent in November, the Building Society Council said, as buyers returned in expectation of lower mortgage rates.</p>
+      </div>
+    </article>
+
+    <article class="story">
+      <p class="kicker">Technology</p>
+      <h2>Chipmaker Brightgate Plans a Second Plant</h2>
+      <p class="byline">By Oskar Weller</p>
+      <div class="text">
+        <p>Brightgate will spend €900m on a new factory near Nordhaven, adding 650 jobs by 2029. Construction is due to start in the summer.</p>
+      </div>
+    </article>
+
+    <article class="story">
+      <p class="kicker">Lex</p>
+      <h2>Retailers Should Not Spend the Windfall Yet</h2>
+      <p class="byline">The Lex Column</p>
+      <div class="text">
+        <p>Cheaper loans will help shoppers, but not before Christmas. Retail shares jumped on Tuesday as if the extra money were already in the till. It is not.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="index">
+    <span>World <b>2</b></span>
+    <span>Companies <b>9</b></span>
+    <span>Markets <b>14</b></span>
+    <span>Opinion <b>18</b></span>
+    <span>Personal Finance <b>22</b></span>
+    <span>Arts <b>26</b></span>
+    <span>Weather <b>31</b></span>
+    <span>Crossword <b>32</b></span>
+  </div>
+</body>
+</html>

@@ -8,7 +8,7 @@ Each folder is one sample, with its sources, fonts, images and the generated PDF
 
 - ``invoices``: three invoices, written in HTML and CSS
 - ``tickets``: four event tickets, written in HTML and CSS
-- ``newspapers``: a newspaper front page with multi-column stories, written in HTML and CSS
+- ``newspapers``: two newspaper front pages with multi-column stories, written in HTML and CSS
 - ``charts``: a page of bar charts drawn by Matplotlib and loaded through a custom resource fetcher
 - ``qrcard``: a card of QR codes made with ``-pluto-qrcode()``
 
